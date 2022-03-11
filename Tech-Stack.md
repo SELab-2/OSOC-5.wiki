@@ -25,7 +25,7 @@ We opted to use Vue because both Wouter and Friedrich have prior experience with
 Lastly, Vue Router, it is necessary library for when you want to support routing in your Vue application.
 
 ## Vite
-For deploying, we're using a tool called [Vite](https://pinia.vuejs.org/). It has great support for TypeScript, optimized build sizes and support for Hot Module Replacement.
+For deploying, we're using a tool called [Vite](https://vitejs.dev/). It has great support for TypeScript, optimized build sizes and support for Hot Module Replacement.
 
 # Backend
 ## Django Rest Framework
