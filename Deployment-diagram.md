@@ -9,9 +9,10 @@ Next, set up the back-end docker container with the following commands:
 
 `cd be/docker/` 
 
-`docker-compose up --build` or `docker-compose up -d --build` to run it in the background. Note that running the docker container in the foreground allows you to see the docker logs.
+`docker-compose up --build` or `docker-compose up -d --build` to run it in the background. 
+Note that running the docker container in the background requires running `docker logs` to view the logs.
 
-If you encounter any errors regarding `migrations`, delete all files with names `000X_xxx.py` (e.g. `0001_initial.py`) in the folder `be/osoc/migrations/` and run the following commands **while the docker container is running**:
+If you encounter any errors regarding `migrations` run the following commands **while the docker container is running**:
 
 `docker exec -it osoc-be python manage.py makemigrations`
 
