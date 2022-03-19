@@ -1,3 +1,7 @@
+# Frontend
+It's as easy as running `npm run build`.
+
+# Backend
 ### Set-up
 
 To run the API locally, clone this repository on your computer. 
