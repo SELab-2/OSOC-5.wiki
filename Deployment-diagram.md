@@ -1,5 +1,5 @@
 # Frontend
-It's as easy as running `npm run build`.
+It's as easy as running `npm run build` (don't forget `npm install` when using it for the first time).
 
 # Backend
 ### Set-up
