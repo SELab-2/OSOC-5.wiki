@@ -15,14 +15,14 @@ Django Rest Framework
 ```
 # Frontend
 ## Quasar
-[Quasar](https://quasar.dev/) is a modern UI framework that, in contrast with Vuetify, supports Vue 3. It also has lots of amazing features which could make it easier to implement some nice to haves for us.
+[Quasar](https://quasar.dev/) is a modern UI framework that, in contrast with Vuetify, supports Vue 3. It also has lots of amazing features which could make it easier to implement some nice-to-haves for us.
 
 ## Vue, Pinia & Vue Router
 We opted to use Vue because both Wouter and Friedrich have prior experience with it, it also seemed to have a lower initial learning curve than React.
 
-[Pinia](https://pinia.vuejs.org/) is the modern replacement for Vuex, a library which allows us to keep a centralised global state next to the local state in the components. This will make for a cleaner codebase.
+[Pinia](https://pinia.vuejs.org/) is the modern replacement for Vuex, a library which allows us to keep a centralized global state next to the local state in the components. This will make for a cleaner codebase.
 
-Lastly, Vue Router, it is necessary library for when you want to support routing in your Vue application.
+Lastly, Vue Router, is a necessary library for when you want to support routing in your Vue application.
 
 ## Vite
 For deploying, we're using a tool called [Vite](https://vitejs.dev/). It has great support for TypeScript, optimized build sizes and support for Hot Module Replacement.
