@@ -32,7 +32,7 @@ For deploying, we're using a tool called [Vite](https://vitejs.dev/). It has gre
 Django Rest Framework is a layer upon Django that allows us to use it as a REST API endpoint.
 
 ## Django
-Django is a popular Python back-end framework that provides an admin panel out of the box. It also seems to have better authentication support than competitors like Express. This is why we have adopted this framework.
+Django is a popular Python back-end framework that provides an admin panel out of the box. It also seems to have better authentication support than competitors like Express. This is why we have adopted this framework. We use PostgreSQL for our database.
 
 ## Docker
 Our back-end is a containerized application. One of the reasons why we chose to do this is to wall off our database and to have a proper way to run it on our server.
