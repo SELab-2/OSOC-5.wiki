@@ -1,6 +1,8 @@
 # Frontend
 It's as easy as running `npm run build` (don't forget `npm install` when using it for the first time).
 
+See [here](https://docs.npmjs.com/cli/v7/configuring-npm/install) for npm installation and [this](https://github.com/nvm-sh/nvm) for instructions to set up nvm.
+
 # Backend
 ### Set-up
 
