@@ -9,7 +9,7 @@ Vue, Pinia & Vue Router
 Backend :
 Django Rest Framework
           |
-        Django - Redux
+        Django - Redis
           |
         Docker
 ```
@@ -34,8 +34,8 @@ Django Rest Framework is a layer upon Django that allows us to use it as a REST 
 ## Django
 Django is a popular Python back-end framework that provides an admin panel out of the box. It also seems to have better authentication support than competitors like Express. This is why we have adopted this framework. We use PostgreSQL for our database.
 
-## Redux
-To enable websockets the use of Redux is needed. Messages are cached here.
+## Redis
+To enable websockets the use of [Redis](https://redis.io/) is needed. Messages are cached here.
 
 ## Docker
 Our back-end is a containerized application. One of the reasons why we chose to do this is to wall off our database and to have a proper way to run it on our server.
