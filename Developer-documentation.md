@@ -46,7 +46,7 @@ Example of a questions file with two questions.
 
 A question object can have different attributes. Some attributes are required and others are optional.
 
-* **question**
+#### question
 
 Type: `List`, Required: `True`
 
