@@ -47,12 +47,20 @@ Example of a questions file with two questions.
 A question object can have different attributes. Some attributes are required and others are optional.
 
 #### question
+Type: `List:String`, Required: `True`
 
-Type: `List`, Required: `True`
-
-* **field**
+#### field
 Type: `String`, Required: `True`
 
+#### type
+Type: `List:String|String`, Required: `True`
+
+* value
+* answers
+  * answer
+
+#### required
+Type: `Bolean`, Required: `True`
 
 
 
