@@ -44,23 +44,89 @@ Example of a questions file with two questions.
 
 ### Question object
 
-A question object can have different attributes. Some attributes are required and others are optional.
+A question object has different attributes. Some attributes are required and others are optional.
 
-#### question
-Type: `List:String`, Required: `True`
+1. Question
 
-#### field
-Type: `String`, Required: `True`
+A list of questions from the Tally form that need to be mapped to this question object. This attribute is
+required.
 
-#### type
-Type: `List:String|String`, Required: `True`
+```json
+"question": ["What is your name?", "Wat is uw naam?"]
+```
 
-* value
-* answers
-  * answer
+2. Field
 
-#### required
-Type: `Bolean`, Required: `True`
+Field in the database that corresponds to this question object. This attribute is
+required.
+
+```json
+"field": "name"
+```
+
+3. Type
+
+A string or a list of strings corresponding with the type of the questions from the Tally form. This attribute is
+required.
+
+```json
+"type": ["TEXTINPUT", "MULTIPLE_CHOICE", "CHECKBOXES"]
+```
+
+4. Value
+
+Value to which the question from the Tally form is mapped to. This attribute is optional, if it is not present the
+value from the Tally form is used.
+
+```json
+"value": true
+```
+
+If the type of the question object is `MULTIPLE_CHOICE` or `CHECKBOXES`, `answers` becomes a required attribute. Answers is a list of answer objects.
+
+* answer
+
+An answer object has a required `answer` attribute that corresponds with a choice from the Tally form question. This object can also have a `value` attribute to map the answer to a given value. This value attribute can also be another question with a type. Next to this, the answer object can also have a list of (required) questions that can be skipped if this answer is selected.
+
+```json
+"answers": [
+      {
+        "answer": "A professional Bachelor"
+      },
+      {
+        "answer": "An academic Bachelor",
+        "value": "academic bachelor"
+      },
+      {
+        "answer": "An associate degree"
+      },
+      {
+        "answer": "A master's degree"
+      },
+      {
+        "answer": "Doctoral degree"
+      },
+      {
+        "answer": "No diploma, I am self taught",
+        "skip": [ 17, 18, 19 ]
+      },
+      {
+        "answer": "Other",
+        "value": {
+          "question": [ "What kind of diploma are you currently going for?" ],
+          "type": "INPUT_TEXT"
+        }
+      }
+]
+```
+
+5. Required
+
+A question can be required or optional. If the question is optional, it may have a null value. This attribute is required.
+
+```json
+"required": false
+```
 
 
 
