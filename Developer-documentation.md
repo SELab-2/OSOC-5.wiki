@@ -75,8 +75,8 @@ required.
 
 4. Value
 
-Value to which the question from the Tally form is mapped to. This attribute is optional, if it is not present the
-value from the Tally form is used.
+The answer of the question from the Tally form gets transformed into this value. This attribute is optional, if it is not present the
+answer from the Tally form is used.
 
 ```json
 "value": true
@@ -86,7 +86,8 @@ If the type of the question object is `MULTIPLE_CHOICE` or `CHECKBOXES`, `answer
 
 * answer
 
-An answer object has a required `answer` attribute that corresponds with a choice from the Tally form question. This object can also have a `value` attribute to map the answer to a given value. This value attribute can also be another question with a type. Next to this, the answer object can also have a list of (required) questions that can be skipped if this answer is selected.
+An answer object has a required `answer` attribute that corresponds with a choice from the Tally form question. This object can also have a `value` attribute. It is possible to let this value point to the answer of another question in the Tally form. You can also specify if certain
+(required) question objects need to be skipped when this answer is selected.
 
 ```json
 "answers": [
