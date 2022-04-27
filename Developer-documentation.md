@@ -1,10 +1,149 @@
-# Tally integration
+## API endpoint examples
+
+documentation with examples of a few API endpoints that are not clear enough in the swagger docs.
+
+### PUT /coaches/{id}/update_status/
+
+the endpoint expects the fields `is_admin`, `is_active` in the request body.\
+note that both these fields are optional
+
+request body example:
+```
+{
+  "is_admin": true,
+  "is_active": false
+}
+```
+
+the endpoint returns no data.
+
+### POST /projects/{id}/suggest_student/
+
+the endpoint expects the following fields, `student`, `skill` and `reason` in the request body.\
+note that `reason` is optional and can be left empty\
+note that the `skill` must be a required skill of the project
+
+request body example:
+```
+{
+  "student": ".../api/students/1/",
+  "skill": ".../api/skills/2/",
+  "reason": "a reason"
+}
+```
+
+the endpoint returns the project suggestion data that was created along with coach data
+
+response body example:
+```
+{
+  "student": ".../api/students/1/",
+  "coach": {
+    "url": ".../api/coaches/1/",
+    "id": 1,
+    "first_name": "admin",
+    "last_name": "admin"
+  },
+  "skill": ".../api/skills/2/",
+  "reason": "a reason"
+}
+```
+
+### POST /projects/{id}/remove_student/
+
+the endpoint expects the following fields, `student`, `coach` and `skill` in the request body.
+
+request body example:
+```
+{
+  "student": ".../api/students/1/",
+  "skill": ".../api/skills/2/",
+  "coach": ".../api/coaches/1/"
+}
+```
+
+the endpoint returns no data
+
+### POST /students​/{id}​/make_suggestion​/
+
+the endpoint expects the following fields, `suggestion` and `reason` in the request body.\
+note that `reason` is optional and can be left empty\
+note that `suggestion` must be one of the following: `0` (yes), `1` (no), `2` (maybe)
+
+request body examples:
+```
+{
+  "suggestion": "0",
+  "reason": "a reason",
+}
+```
+```
+{
+  "suggestion": 1
+}
+```
+
+the endpoint returns the suggestion data that was created along with coach data
+
+response body example:
+```
+{
+  "suggestion": "0",
+  "reason": "a reason",
+  "coach": {
+    "url": ".../api/coaches/1/",
+    "id": 1,
+    "first_name": "admin",
+    "last_name": "admin"
+  }
+}
+```
+
+### DELETE ​/students​/{id}​/remove_suggestion​/
+
+this endpoint expects no data\
+it removes the suggestion made by the user for the current student\
+it also return no data
+
+### POST ​/students​/{id}​/make_final_decision​/ and DELETE ​/students​/{id}​/remove_final_decision​/
+
+these endpoints are functionally the same as `/students​/{id}​/make_suggestion​/` and `/students​/{id}​/remove_suggestion​/`, but they create a final decision instead of a suggestion\
+only admins are allowed to do this
+
+### GET ​/projects​/get_conflicting_projects​/
+
+this endpoint expects no data\
+it returns all project that conflict with another one
+
+response body example:
+```
+{
+  "conflicts": {
+    ".../api/students/2/": [
+      ".../api/projects/9/",
+      ".../api/projects/6/"
+    ],
+    ".../api/students/4/": [
+      ".../api/projects/5/",
+      ".../api/projects/7/"
+    ],
+    ".../api/students/5/": [
+      ".../api/projects/8/",
+      ".../api/projects/11/"
+    ]
+  }
+}
+```
+
+
+
+## Tally integration
 
 To integrate with [Tally](https://tally.so/) (a platform to build and share forms), our application provides a custom class (`TallyForm`). This class is able to validate forms and transform them to a more suitable object from which other (model) objects can be created (as demonstrated in the `tallyregistration` endpoint). 
 
 To validate and transform [a Tally form](https://tally.so/help/webhooks), a JSON file with rules about the structure of the form is used. We call this the questions file.
 
-## Structure of questions file
+# Structure of questions file
 
 ```
 root
