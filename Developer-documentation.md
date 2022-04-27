@@ -143,7 +143,7 @@ To integrate with [Tally](https://tally.so/) (a platform to build and share form
 
 To validate and transform [a Tally form](https://tally.so/help/webhooks), a JSON file with rules about the structure of the form is used. We call this the questions file.
 
-# Structure of questions file
+### Structure of questions file
 
 ```
 root
