@@ -1,1 +1,3 @@
-![component overview](https://user-images.githubusercontent.com/2775701/160089181-b61f648c-ca17-4905-ac44-94b007e25306.png)
+
+![component-overview](https://user-images.githubusercontent.com/44940668/168120212-4415751d-a6e8-4dda-82ef-af52cbd25b9a.png)
+
