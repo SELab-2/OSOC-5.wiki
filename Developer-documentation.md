@@ -1,6 +1,8 @@
-## API endpoint examples
+# API endpoint examples
 
 documentation with examples of a few API endpoints that are not clear enough in the swagger docs.
+
+## coach endpoints
 
 ### PUT /coaches/{id}/update_status/
 
@@ -16,6 +18,8 @@ request body example:
 ```
 
 the endpoint returns no data.
+
+## project endpoints
 
 ### POST /projects/{id}/suggest_student/
 
@@ -64,6 +68,63 @@ request body example:
 
 the endpoint returns no data
 
+### GET ​/projects​/get_conflicting_projects​/
+
+this endpoint expects no data\
+it returns all project that conflict with another one
+
+response body example:
+```
+{
+  "conflicts": {
+    ".../api/students/2/": [
+      ".../api/projects/9/",
+      ".../api/projects/6/"
+    ],
+    ".../api/students/4/": [
+      ".../api/projects/5/",
+      ".../api/projects/7/"
+    ],
+    ".../api/students/5/": [
+      ".../api/projects/8/",
+      ".../api/projects/11/"
+    ]
+  }
+}
+```
+
+### POST /projects/resolve_conflicts/
+
+this endpoint expects a list of objects to resolve conflicts.
+each object should have a `project`, `student`, `coach` and `skill`.
+this will remove all projectsuggestions of the given project and student, but with a different skill and/or coach.
+in other words, it keeps only the projectsuggestion that matches the given object.
+the endpoint does this for all given object in the list.
+
+note that all students in the objects should be unique, as only one student can be kept.
+
+request body example:
+```
+[
+  {
+    "project": ".../api/projects/1/",
+    "student": ".../api/students/2/",
+    "coach": ".../api/coaches/1/",
+    "skill": ".../api/skills/2/"
+  },
+  {
+    "project": ".../api/projects/4/",
+    "student": ".../api/students/4/",
+    "coach": ".../api/coaches/1/",
+    "skill": ".../api/skills/3/"
+  }
+]
+```
+
+the endpoint returns no data
+
+## student endpoints
+
 ### POST /students​/{id}​/make_suggestion​/
 
 the endpoint expects the following fields, `suggestion` and `reason` in the request body.\
@@ -110,34 +171,9 @@ it also return no data
 these endpoints are functionally the same as `/students​/{id}​/make_suggestion​/` and `/students​/{id}​/remove_suggestion​/`, but they create a final decision instead of a suggestion\
 only admins are allowed to do this
 
-### GET ​/projects​/get_conflicting_projects​/
-
-this endpoint expects no data\
-it returns all project that conflict with another one
-
-response body example:
-```
-{
-  "conflicts": {
-    ".../api/students/2/": [
-      ".../api/projects/9/",
-      ".../api/projects/6/"
-    ],
-    ".../api/students/4/": [
-      ".../api/projects/5/",
-      ".../api/projects/7/"
-    ],
-    ".../api/students/5/": [
-      ".../api/projects/8/",
-      ".../api/projects/11/"
-    ]
-  }
-}
-```
 
 
-
-## Tally integration
+# Tally integration
 
 To integrate with [Tally](https://tally.so/) (a platform to build and share forms), our application provides a custom class (`TallyForm`). This class is able to validate forms and transform them to a more suitable object from which other (model) objects can be created (as demonstrated in the `tallyregistration` endpoint). 
 
