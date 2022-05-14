@@ -171,6 +171,32 @@ it also return no data
 these endpoints are functionally the same as `/students​/{id}​/make_suggestion​/` and `/students​/{id}​/remove_suggestion​/`, but they create a final decision instead of a suggestion\
 only admins are allowed to do this
 
+### POST /students/bulk_status/
+
+with this endpoint, you can update the status of multiple students at once (in bulk).
+the endpoint expects one status (an integer) and a list of students, the status of all these students will then be changed to the given status.
+
+request body examples:
+```
+{
+  "status": "1",
+  "students": [
+    ".../api/students/8/",
+    ".../api/students/10/",
+    ".../api/students/6/"
+  ]
+}
+```
+```
+{
+  "status": 2,
+  "students": [
+    ".../api/students/1/"
+  ]
+}
+```
+
+the endpoint returns the request body data if it was successful
 
 
 # Tally integration
