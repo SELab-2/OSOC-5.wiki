@@ -28,7 +28,7 @@ You should now be able to surf to `http://localhost:8000/` in your browser or us
 
 The API is built using [Django Rest Framework](https://www.django-rest-framework.org/) which allows for easy and intuitive navigation. The API is also fully hyperlinked so you can click through every step of the workflow. In the upper right corner you will also see the current possible actions you can take on the current endpoint. On some pages there will also be a form which you can fill in to create or update an object.
 
-To view the API in an interactive UI environment, head to `http://localhost:8000/swagger/`. This automatically generated page makes it very easy to see all API endpoints at once. We used [swagger](https://swagger.io/) and [drf-yasg](https://drf-yasg.readthedocs.io/en/stable/readme.html) for this.
+To view the API in an interactive UI environment, head to `http://localhost:8000/swagger/`. This automatically generated page makes it very easy to see all API endpoints at once. We used [swagger](https://swagger.io/) and [drf-yasg](https://drf-yasg.readthedocs.io/en/stable/readme.html) for this. However, for some endpoints Swagger is not sufficient. Examples of those endpoints can be found [[here|Developer Documentation#API endpoint examples]].
 
 ### Finish
 
