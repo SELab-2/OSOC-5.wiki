@@ -4,6 +4,10 @@
 
 [User manual.md](https://github.com/SELab-2/OSOC-5/files/8747400/OSOC_Selection_Tool.md)
 
+## v1.0
+
+[User manual.md](https://github.com/SELab-2/OSOC-5/files/8748226/usermanual.md)
+
 # In PDF
 
 ## v0.1
