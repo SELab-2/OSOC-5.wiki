@@ -8,9 +8,9 @@
 
 [User manual.md](https://github.com/SELab-2/OSOC-5/files/8750010/userm.md)
 
-[OSOC Selection Tool V1.pdf](https://github.com/SELab-2/OSOC-5/files/8750034/OSOC.Selection.Tool.V1.pdf)
+[OSOC Selection Tool V1.pdf](https://github.com/SELab-2/OSOC-5/files/8750051/OSOC.Selection.Tool.V1.pdf)
 
-[OSOC Selection Tool V1 (dark).pdf](https://github.com/SELab-2/OSOC-5/files/8750036/OSOC.Selection.Tool.V1.dark.pdf)
+[OSOC Selection Tool V1 (dark).pdf](https://github.com/SELab-2/OSOC-5/files/8750052/OSOC.Selection.Tool.V1.dark.pdf)
 
 # In PDF
 
